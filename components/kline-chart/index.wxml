@@ -1,0 +1,5 @@
+<view class="kline-wrap" style="height: {{height}}rpx;">
+  <view wx:if="{{loading}}" class="state">加载中...</view>
+  <view wx:elif="{{isEmpty}}" class="state">暂无K线数据</view>
+  <ec-canvas wx:else id="kline" canvas-id="klineCanvas" ec="{{ec}}"></ec-canvas>
+</view>

@@ -1,0 +1,42 @@
+<view class="home-page">
+  <view class="hero-bg">
+    <view class="topbar">
+      <text class="title">三角洲行情助手</text>
+      <text class="msg">🔔</text>
+    </view>
+    <view class="search">🔍 搜索子弹名称 / 口径 / 物品名称</view>
+
+    <view class="hero-card card" wx:if="{{dashboard}}">
+      <text class="h1">倒卖子弹</text>
+      <text class="sub">今日最值得倒卖的子弹机会</text>
+      <view class="metrics">
+        <view><text>低价买入</text><text>{{formatPrice(dashboard.bulletHero.buyPrice)}}</text></view>
+        <view><text>预估卖出</text><text>{{formatPrice(dashboard.bulletHero.sellPrice)}}</text></view>
+        <view><text>单组利润</text><text class="hl">{{formatPrice(dashboard.bulletHero.groupProfit)}}</text></view>
+        <view><text>利润率</text><text>{{formatPercent(dashboard.bulletHero.roi,false)}}</text></view>
+      </view>
+      <view class="hero-bottom">
+        <text>⭐ 推荐子弹：{{dashboard.bulletHero.name}}</text>
+        <button class="btn" bindtap="goDetail">立即分析</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card section" wx:if="{{dashboard}}">
+    <view class="section-title">子弹机会榜 TOP3</view>
+    <block wx:for="{{dashboard.bulletTopList}}" wx:key="oid">
+      <view class="row" bindtap="goDetail">
+        <text>{{item.rank}}</text><text>{{item.name}}</text><text>{{formatPrice(item.currentPrice)}}</text><text>{{formatPrice(item.suggestBuyPrice)}}</text><text>{{formatPrice(item.suggestSellPrice)}}</text><text>{{formatPrice(item.profit)}}</text><text>{{formatTrendText(item.trend)}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="card section">
+    <view class="section-title">快捷功能</view>
+    <view class="quick-grid">
+      <view class="quick-item" wx:for="{{quickEntries}}" wx:key="key"><text>{{item.icon}}</text><text>{{item.name}}</text></view>
+    </view>
+  </view>
+
+  <view class="notice">免责声明：本工具仅提供游戏物品行情与价格趋势参考，不提供自动交易服务。</view>
+</view>

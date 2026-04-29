@@ -1,0 +1,28 @@
+page {
+  background: #f4f7ff;
+  color: #1f2d3d;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+view,
+text,
+button,
+input,
+image,
+scroll-view,
+swiper,
+navigator {
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 28rpx rgba(20, 75, 196, 0.08);
+}
+
+.muted {
+  color: #8d97ad;
+}

@@ -1,0 +1,16 @@
+<view class="detail-page" wx:if="{{detail}}">
+  <view class="navbar"><text>‹</text><text>物品详情</text><view><text>☆</text><text>↗</text></view></view>
+  <view class="card info-card">
+    <view class="head"><image src="{{detail.pic || detail.ossPic}}" class="img"/><view><text class="name">{{detail.name}}</text><text>{{detail.primaryClass}}</text><text class="price">{{formatPrice(detail.currentPrice,0)}}</text></view></view>
+    <view class="changes"><text>今日涨跌 {{formatPercent(detail.todayChange)}}</text><text>7日涨跌 {{formatPercent(detail.day7Change)}}</text><text>30日涨跌 {{formatPercent(detail.day30Change)}}</text></view>
+    <view class="meta"><text>等级 {{detail.grade}}</text><text>分类 {{detail.secondClass}}</text><text>占格 {{detail.width}} × {{detail.length}}</text></view>
+  </view>
+  <view class="card section">
+    <view class="section-title">价格 K 线趋势</view>
+    <view class="chips"><view class="left"><text class="chip {{range==='1d'?'on':''}}" data-range="1d" bindtap="onRangeChange">1天</text><text class="chip {{range==='7d'?'on':''}}" data-range="7d" bindtap="onRangeChange">7天</text><text class="chip {{range==='30d'?'on':''}}" data-range="30d" bindtap="onRangeChange">30天</text></view><view class="right"><text class="chip {{interval==='5m'?'on':''}}" data-interval="5m" bindtap="onIntervalChange">5分</text><text class="chip {{interval==='1h'?'on':''}}" data-interval="1h" bindtap="onIntervalChange">1时</text><text class="chip {{interval==='1d'?'on':''}}" data-interval="1d" bindtap="onIntervalChange">1日</text></view></view>
+    <kline-chart data="{{klineData}}" range="{{range}}" interval="{{interval}}" loading="{{klineLoading}}" height="540"></kline-chart>
+  </view>
+  <view class="card section" wx:if="{{stat}}"><view class="section-title">K 线数据</view><view class="stats"><text>开盘价 {{formatPrice(stat.open,0)}}</text><text>收盘价 {{formatPrice(stat.close,0)}}</text><text>最高价 {{formatPrice(stat.high,0)}}</text><text>最低价 {{formatPrice(stat.low,0)}}</text><text>成交量 {{stat.volume}}</text><text>波动率 {{formatPercent(stat.volatility,false)}}</text></view></view>
+  <view class="card section"><view class="section-title">系统建议</view><text>当前 K 线处于上升通道，建议关注回调买点，若跌回建议买入区间可考虑低吸，突破前高可分批卖出。</text></view>
+  <view class="bottom"><button>加入收藏</button><button>价格提醒</button><button class="primary">加入提醒与监控</button></view>
+</view>
